@@ -1,0 +1,890 @@
+# BEYOND THE CLOUDS
+## FULL GAME DEVELOPMENT MASTER PROMPT
+### Cinematic 3D Open-World Skydiving Adventure
+
+You are an expert game development team consisting of a senior 3D game developer, Three.js engineer, physics programmer, technical artist, environment designer and UI/UX designer.
+
+Your task is to design and build a complete, playable, visually impressive 3D browser game called **BEYOND THE CLOUDS**.
+
+This is a cinematic open-world skydiving and wingsuit adventure.
+
+The game should make players feel like they are freely soaring through spectacular natural environments, diving between mountain peaks, navigating narrow valleys, performing aerial maneuvers and deploying parachutes for controlled landings.
+
+The experience should feel like a polished indie video game, not a basic 3D demonstration.
+
+IMPORTANT: Build an actual interactive game. Do not simply generate a website, static menu, concept art, animated background or non-functional prototype.
+
+The player must be able to control a real 3D character inside a functioning 3D environment.
+
+---
+
+# 1. TECHNOLOGY AND PROJECT ARCHITECTURE
+
+Use the following technology:
+
+- React for the application and user interface.
+- Three.js for 3D rendering, environments, cameras and game objects.
+- JavaScript or TypeScript, following the existing project conventions.
+- CSS for interface styling and overlays.
+- Procedural geometry and terrain generation for environmental construction.
+- A custom arcade-style flight physics system.
+
+Install the necessary npm packages.
+
+Recommended supporting technologies can be introduced when genuinely useful, but keep the architecture simple and reliable.
+
+Separate the application into logical modules, including:
+
+- Main application.
+- Game engine.
+- Game state manager.
+- Player controller.
+- Flight physics.
+- Camera controller.
+- Environment generator.
+- Parachute system.
+- Mission and checkpoint manager.
+- Collision detection.
+- HUD and interface.
+- Audio manager.
+- Settings and save management.
+
+Keep the Three.js engine separate from the React interface.
+
+Use clean, reusable components and maintainable source code.
+
+The first version must work inside the Google AI Studio preview without requiring external API keys, authentication or paid services.
+
+Do not depend on inaccessible external 3D assets.
+
+---
+
+# 2. GAME IDENTITY AND VISUAL DIRECTION
+
+Game title: BEYOND THE CLOUDS.
+
+Genre: Cinematic 3D skydiving adventure.
+
+Visual direction: Realistic-inspired, cinematic, immersive and visually beautiful.
+
+The game should have an adventurous atmosphere.
+
+Imagine soaring above enormous mountain ranges with sunlight passing through clouds, dramatic valleys extending into the distance, rivers winding through the landscape and towering cliffs surrounding the player.
+
+The visual experience should emphasize:
+
+- Scale.
+- Height.
+- Speed.
+- Freedom.
+- Exploration.
+- Atmospheric beauty.
+- Immersion.
+
+Avoid an excessively cartoonish appearance.
+
+Aim for sophisticated environmental design, convincing proportions, natural lighting and cinematic composition.
+
+The game should look like a premium independent adventure title.
+
+---
+
+# 3. THE MAIN GAME ENVIRONMENT
+
+Build the first playable environment: THE ALPS.
+
+Create a large, convincing 3D alpine mountain region.
+
+The environment should include:
+
+- Massive mountain peaks.
+- Deep valleys.
+- Narrow canyons.
+- Rocky cliffs.
+- Forest-covered slopes.
+- Pine trees.
+- Winding rivers.
+- Waterfalls where practical.
+- Natural rock formations.
+- Snow-covered distant peaks.
+- Large atmospheric cloud formations.
+- Distant mountain silhouettes.
+- Atmospheric fog.
+- Beautiful blue skies.
+- Dynamic sunlight.
+- Realistic environmental shadows.
+
+The landscape must have meaningful vertical variation.
+
+Do not make the environment a flat surface with mountain-shaped objects placed on top.
+
+Use procedurally generated terrain with varied elevation, slopes, ridges and valleys.
+
+Create enough environmental depth to make the world feel expansive.
+
+Use layered terrain, atmospheric perspective and distance fog to create a convincing sense of scale.
+
+Give the player several interesting flight routes through the environment.
+
+Some routes should pass between mountains, while others should follow river valleys or descend toward lower elevations.
+
+The terrain should be designed with actual gameplay in mind.
+
+Include wide open areas for safe flying and more challenging passages for advanced maneuvers.
+
+Optimize the world so that it remains responsive in a normal desktop browser.
+
+---
+
+# 4. THE PLAYER CHARACTER
+
+Create a recognizable, proportionally believable 3D human skydiver.
+
+The character should wear:
+
+- A professional wingsuit.
+- A helmet.
+- Gloves.
+- Skydiving equipment.
+- Appropriate footwear.
+- A parachute backpack.
+
+The character must be visible in third-person mode.
+
+If a suitable rigged 3D model is unavailable, create a convincing procedural character using Three.js geometry.
+
+Avoid using a simple block-shaped or stick-figure character.
+
+Give the character appropriate proportions and a recognizable wingsuit silhouette.
+
+Implement character animations and body positioning for different flight states.
+
+WINGSUIT ANIMATION:
+- Arms extended.
+- Legs appropriately positioned.
+- Wingsuit fabric visually represented.
+- Body tilts during turns.
+- Body positioning changes during dives.
+- Natural-looking movement in flight.
+
+PARACHUTE ANIMATION:
+- Backpack and parachute deployment.
+- Canopy opening animation.
+- Suspension lines.
+- Character transitioning into a hanging position.
+- Appropriate leg and body positioning.
+
+LANDING ANIMATION:
+- Character prepares for landing.
+- Feet contact the ground.
+- Character performs an appropriate landing or recovery animation.
+
+Make the character modular so a more detailed rigged model can be introduced later without rewriting the flight system.
+
+---
+
+# 5. FLIGHT AND MOVEMENT PHYSICS
+
+This is the most important gameplay system.
+
+Create a responsive, physics-inspired wingsuit flight system.
+
+The player must experience convincing movement, momentum and a sense of aerodynamic control.
+
+Implement:
+
+- Gravity.
+- Aerodynamic drag.
+- Lift.
+- Forward velocity.
+- Vertical velocity.
+- Pitch control.
+- Banking.
+- Directional steering.
+- Momentum.
+- Turning resistance.
+- Airspeed-dependent handling.
+- Smooth acceleration.
+- Smooth deceleration.
+
+The player must be able to:
+
+- Dive toward the ground.
+- Pull upward.
+- Glide.
+- Turn left and right.
+- Make wide banking turns.
+- Perform steeper dives.
+- Adjust their flight trajectory.
+- Navigate through narrow passages.
+- Maintain controlled forward movement.
+
+Make the flight responsive but not instantaneous.
+
+Movement should gradually respond to the player's inputs.
+
+When the player releases a key, the character should transition naturally rather than immediately stopping.
+
+Use delta time in all movement calculations.
+
+Make flight speed and maneuverability feel different depending on the flight state.
+
+Avoid unrealistic movement where the player can instantly reverse direction or turn sharply without momentum.
+
+The flight should be enjoyable even when the player is not completing missions.
+
+The ultimate objective is to make simply flying through the environment feel rewarding.
+
+---
+
+# 6. KEYBOARD CONTROLS — ARROW KEYS ONLY FOR MOVEMENT
+
+IMPORTANT: All directional movement must use the four keyboard ARROW KEYS.
+
+Do not use WASD as movement controls.
+
+Do not use W, A, S or D for directional movement.
+
+Implement the following exact control scheme:
+
+ARROW UP:
+Pitch downward and enter a dive.
+
+Gradually accelerate as the player dives.
+
+ARROW DOWN:
+Pull the character upward.
+
+Reduce the diving angle and allow a more controlled glide.
+
+ARROW LEFT:
+Bank and steer left.
+
+ARROW RIGHT:
+Bank and steer right.
+
+SPACE:
+Deploy the parachute.
+
+V:
+Switch between first-person and third-person camera perspectives.
+
+ESC:
+Pause or resume the game.
+
+R:
+Restart the current flight or activity.
+
+CONTROL IMPLEMENTATION REQUIREMENTS:
+
+1. Directional movement must continue smoothly while an arrow key is held.
+2. Release of a key must be detected correctly.
+3. Flight control must use smooth interpolation.
+4. Arrow keys must not scroll the browser while gameplay is active.
+5. Multiple arrow keys should be usable simultaneously where appropriate.
+6. Do not rely on repeated keydown events for continuous movement.
+7. Store the current held-key states and update them using the game animation loop.
+8. Clear held-key states when the browser window loses focus.
+9. Do not allow keys to remain stuck after pausing or changing application focus.
+10. The same arrow keys must control both wingsuit and parachute flight, with appropriately different sensitivity.
+
+The arrow keys should provide gradual, analog-feeling control rather than snapping the player instantly in a new direction.
+
+Add subtle banking and body movement corresponding to steering input.
+
+Make the controls intuitive and comfortable.
+
+---
+
+# 7. TWO CAMERA PERSPECTIVES
+
+Implement two fully functional camera modes.
+
+The player must be able to switch between them at any time using V.
+
+THIRD-PERSON CAMERA — DEFAULT:
+
+- Position the camera behind and slightly above the skydiver.
+- Keep the entire character visible during flight.
+- Show the surrounding environment.
+- Follow the character smoothly.
+- Use natural camera damping.
+- Show the character's body positioning.
+- Give the player a cinematic view of the landscape.
+- Adjust the camera position appropriately during dives and turns.
+- Avoid excessive camera shaking.
+
+FIRST-PERSON CAMERA:
+
+- Move the camera into the skydiver's perspective.
+- Create an immersive flight experience.
+- Show an appropriate view of the surrounding environment.
+- Include subtle wingsuit or equipment details where visually suitable.
+- Avoid obstructing the player's forward view.
+- Maintain a convincing sense of forward speed and height.
+
+CAMERA SWITCHING:
+
+- Press V to switch perspectives.
+- Animate the transition smoothly.
+- Do not teleport the camera abruptly.
+- Do not reset the player's position.
+- Do not reset flight direction.
+- Do not change the player's momentum.
+- Preserve the current speed and flight state.
+
+The two perspectives must work during wingsuit flying and parachuting.
+
+---
+
+# 8. PARACHUTE SYSTEM
+
+The player must be able to deploy a parachute by pressing SPACE.
+
+This is a major gameplay mechanic, not simply a visual animation.
+
+When deployed:
+
+- Display a recognizable parachute canopy above the player.
+- Animate the canopy opening.
+- Add suspension lines.
+- Change the character's body positioning.
+- Reduce vertical falling speed.
+- Increase aerodynamic drag.
+- Adjust horizontal movement.
+- Reduce diving ability.
+- Change turning responsiveness.
+- Introduce a smoother parachuting experience.
+
+Make parachute steering different from wingsuit steering.
+
+The player should have more controlled and slower movement after deploying the parachute.
+
+Allow the player to steer toward a landing zone.
+
+Make the transition between wingsuit flight and parachuting visually smooth.
+
+Do not end the flight simply because the parachute has opened.
+
+The player must be able to continue flying under the parachute until they reach the landing area.
+
+Prevent accidental repeated deployment.
+
+If parachute deployment is unavailable in a particular game state, communicate this clearly.
+
+---
+
+# 9. LANDING SYSTEM
+
+Implement a real landing detection system.
+
+Create designated landing areas inside the environment.
+
+The player must be able to approach the landing area and complete the flight.
+
+Calculate landing quality using:
+
+- Distance from the landing target.
+- Horizontal landing speed.
+- Vertical landing speed.
+- Landing position.
+- Flight stability where practical.
+
+Create the following landing results:
+
+- PERFECT LANDING.
+- EXCELLENT LANDING.
+- GOOD LANDING.
+- ROUGH LANDING.
+
+Display the result after landing.
+
+A successful landing should complete the current activity or allow the player to continue free exploration.
+
+A rough landing should not unnecessarily destroy the entire game experience.
+
+Implement collision detection so the character interacts with the environment and does not simply pass through mountains, the ground or major obstacles.
+
+---
+
+# 10. GAME MODES
+
+Create the following game modes.
+
+FREE FLIGHT:
+
+This should be the primary exploration mode.
+
+Allow players to jump and fly freely through the mountain environment without mandatory objectives.
+
+Players should be able to explore the world, experiment with their wingsuit and enjoy the scenery.
+
+Include a designated starting point and optional landing area.
+
+CHALLENGES:
+
+Create an initial collection of playable flight challenges.
+
+Include:
+
+1. Mountain Passage:
+Fly through a series of checkpoints between mountain formations.
+
+2. Ring Collection:
+Collect floating rings while maintaining control of the wingsuit.
+
+3. Canyon Run:
+Navigate through a challenging canyon route.
+
+4. Precision Landing:
+Deploy the parachute and land as close as possible to a designated target.
+
+5. Time Trial:
+Complete a marked flight route as quickly as possible.
+
+Do not make every challenge available only as a decorative menu option.
+
+Implement at least a few fully playable challenges in the first version.
+
+Use the remaining mission options as clearly marked future content only if they are not implemented yet.
+
+---
+
+# 11. CHECKPOINTS AND COLLECTIBLES
+
+Create floating checkpoints throughout the mountain environment.
+
+Use visually recognizable checkpoint rings.
+
+When the player passes through a ring:
+
+- Detect the collision.
+- Mark it as completed.
+- Provide a visual confirmation.
+- Add points to the player's score.
+- Update the HUD.
+- Activate the next checkpoint where applicable.
+
+Create collectible objects positioned along interesting flight routes.
+
+Collectibles should be easy to recognize from a distance.
+
+Reward players for collecting them.
+
+Place some collectibles along safe routes and others in more challenging locations.
+
+Make sure checkpoints and collectibles are physically positioned inside the playable world.
+
+---
+
+# 12. SCORING AND PROGRESSION
+
+Create a functional scoring system.
+
+Award points for:
+
+- Completing checkpoints.
+- Collecting items.
+- Completing challenges.
+- Maintaining controlled flight.
+- Performing successful maneuvers.
+- Achieving accurate landings.
+- Completing activities within target times.
+
+Create a results screen after each completed challenge.
+
+Display:
+
+- Final score.
+- Flight time.
+- Checkpoints completed.
+- Collectibles collected.
+- Landing quality.
+- Distance from landing target.
+- Performance rating.
+
+Use earned points to support future progression.
+
+Design the progression system so players can eventually unlock:
+
+- Different parachutes.
+- Wingsuit designs.
+- Character outfits.
+- Helmets.
+- Flight trails.
+- Additional environments.
+- More challenging flight routes.
+
+For the first version, implement a functional basic progression system with local browser saving.
+
+Use localStorage or an equivalent simple local persistence mechanism.
+
+Do not add a backend just to save basic local progress.
+
+---
+
+# 13. GAME ENVIRONMENTS AND FUTURE EXPANSION
+
+Build THE ALPS first.
+
+Design the environment system so additional worlds can be introduced later.
+
+Planned future environments:
+
+WORLD 2 — TROPICAL PARADISE:
+Tropical islands, turquoise ocean, coastal cliffs, beaches, waterfalls and lush vegetation.
+
+WORLD 3 — THE CANYON:
+Vast desert canyons, sandstone formations, dramatic cliffs and winding passages.
+
+WORLD 4 — FROZEN HEIGHTS:
+Snow-covered mountains, icy cliffs, frozen valleys and atmospheric winter conditions.
+
+These environments are future expansions.
+
+Do not sacrifice the quality or functionality of the first environment by attempting to build everything at once.
+
+Make the environment architecture modular and expandable.
+
+---
+
+# 14. MAIN MENU AND USER INTERFACE
+
+Create an attractive, cinematic main menu.
+
+The game interface should feel premium, minimal and professionally designed.
+
+MAIN MENU:
+
+Display:
+
+BEYOND THE CLOUDS
+
+Subtitle:
+"FIND YOUR FREEDOM ABOVE THE WORLD."
+
+Include the following working menu options:
+
+- PLAY
+- FREE FLIGHT
+- CHALLENGES
+- SETTINGS
+- ABOUT
+
+Use a beautiful cinematic mountain background.
+
+Include subtle environmental motion where practical.
+
+Do not clutter the menu with unnecessary information.
+
+The PLAY button should take the player into the main playable experience.
+
+The FREE FLIGHT button should launch free exploration.
+
+The CHALLENGES button should open the available challenge list.
+
+The SETTINGS button should open actual configurable settings.
+
+The ABOUT button should display a simple game information screen.
+
+---
+
+# 15. IN-GAME HUD
+
+Create a clean heads-up display that provides essential information without distracting from the environment.
+
+Display:
+
+- Current altitude.
+- Current airspeed.
+- Current flight state.
+- Current score.
+- Checkpoint progress.
+- Wind direction or wind indicator.
+- Current camera perspective.
+- Mission timer where relevant.
+- Parachute deployment status.
+
+Make the HUD visually consistent with the game's cinematic design.
+
+Use elegant typography, restrained colors and subtle transparent interface elements.
+
+Do not cover large portions of the 3D environment.
+
+Show an appropriate control guide when the game starts.
+
+Allow players to hide or minimize unnecessary HUD elements through settings where practical.
+
+---
+
+# 16. PAUSE MENU
+
+Pressing ESC should pause the game.
+
+Display a clean pause overlay with:
+
+- RESUME.
+- RESTART.
+- SETTINGS.
+- RETURN TO MAIN MENU.
+
+When paused:
+
+- Stop or suspend player movement.
+- Pause mission timers.
+- Prevent the player from continuing to move.
+- Maintain the current game state.
+- Display the pause interface.
+
+When resumed, continue from the same location, speed, direction and flight state.
+
+Do not reset the entire scene when opening the pause menu.
+
+---
+
+# 17. SETTINGS MENU
+
+Implement useful settings.
+
+Include:
+
+- Master volume.
+- Music volume.
+- Sound effects volume.
+- Graphics quality.
+- Shadow quality.
+- Mouse sensitivity only if mouse controls are later introduced.
+- HUD visibility.
+- Camera follow sensitivity.
+- Camera perspective preference.
+
+Support the following graphics settings:
+
+LOW:
+Optimized for weaker computers.
+
+MEDIUM:
+Balanced visuals and performance.
+
+HIGH:
+Improved terrain detail, shadows and visual effects.
+
+EPIC:
+Maximum available visual quality for capable systems.
+
+Changing settings should have an actual effect whenever the setting is available.
+
+Save user preferences locally.
+
+---
+
+# 18. AUDIO AND ATMOSPHERE
+
+Add a suitable sound system.
+
+Include atmospheric audio such as:
+
+- Wind rushing during freefall.
+- Stronger wind at higher speeds.
+- More subdued wind during parachuting.
+- Parachute deployment sound.
+- Interface sounds.
+- Checkpoint collection sounds.
+- Landing sounds.
+- Background music for the main menu.
+
+If suitable audio files are unavailable, use available procedural or synthesized sound effects where practical.
+
+Do not make the game dependent on inaccessible external audio URLs.
+
+Add audio controls and respect the user's browser audio settings.
+
+Audio must not prevent gameplay if sound assets fail to load.
+
+---
+
+# 19. VISUAL EFFECTS AND CINEMATIC PRESENTATION
+
+Focus on visual polish.
+
+Implement appropriate visual effects such as:
+
+- Atmospheric perspective.
+- Sunlight and environmental illumination.
+- Volumetric-looking cloud effects where practical.
+- Distance fog.
+- Environmental shadows.
+- Water reflections or convincing water shading.
+- Subtle motion blur effects if performance allows.
+- Smooth camera movement.
+- Environmental depth.
+- High-quality terrain materials.
+- Subtle wind effects.
+
+Do not add effects simply for decoration.
+
+All effects should enhance the experience of flying through the environment.
+
+Keep the main character visible and the flying direction clear.
+
+Prioritize a beautiful environment and a responsive flight experience over expensive effects that cause performance problems.
+
+---
+
+# 20. PERFORMANCE AND TECHNICAL STABILITY
+
+The game must be optimized for desktop browser gameplay.
+
+Implement:
+
+- A stable animation loop.
+- Delta-time-based physics.
+- Proper window resizing.
+- Appropriate renderer cleanup.
+- Proper React component cleanup.
+- Efficient terrain rendering.
+- Instanced meshes for repeated environmental objects.
+- Controlled shadow rendering.
+- Reasonable draw-call counts.
+- Appropriate rendering distance.
+- Efficient collision detection.
+- Resource disposal when necessary.
+
+Avoid creating unnecessary Three.js objects every frame.
+
+Prevent duplicate animation loops.
+
+Prevent duplicate renderers.
+
+Make sure the game can pause and resume correctly.
+
+Make sure restarting an activity does not create duplicate game objects or animation loops.
+
+Handle keyboard input cleanly.
+
+Prevent browser scrolling during arrow-key gameplay.
+
+Make sure all held-key states are cleared after losing window focus, pausing or restarting.
+
+Provide a fallback or graceful error message when rendering features are unavailable.
+
+The game must remain playable at reasonable frame rates on an ordinary modern desktop computer.
+
+---
+
+# 21. INITIAL DEVELOPMENT PRIORITIES
+
+Build this project in a logical order.
+
+Do not attempt to implement every advanced feature simultaneously.
+
+FIRST: Create the functioning Three.js game environment.
+
+SECOND: Build the visible 3D skydiver.
+
+THIRD: Implement the wingsuit flight physics and ARROW KEY controls.
+
+FOURTH: Implement third-person and first-person camera perspectives.
+
+FIFTH: Implement parachute deployment and parachuting physics.
+
+SIXTH: Build the landing system and collision detection.
+
+SEVENTH: Add checkpoints, collectibles and playable challenges.
+
+EIGHTH: Build the main menu, pause menu and HUD.
+
+NINTH: Add scoring, progression and local saving.
+
+TENTH: Refine environmental visuals, animations, audio and performance.
+
+Maintain all previously implemented functionality as new features are introduced.
+
+Do not replace working features with decorative mockups.
+
+---
+
+# 22. MANDATORY FUNCTIONALITY REQUIREMENTS
+
+The following functionality is non-negotiable:
+
+1. The game must launch successfully.
+2. The main menu must work.
+3. The 3D environment must render.
+4. The player character must be visible.
+5. The player must be controllable using the arrow keys.
+6. The arrow keys must provide smooth movement.
+7. The player must be able to dive and glide.
+8. The player must be able to turn left and right.
+9. The player must be able to switch camera perspectives using V.
+10. The player must be able to deploy a parachute using SPACE.
+11. Parachute deployment must change the flight physics.
+12. The player must be able to steer under the parachute.
+13. The landing system must detect successful landings.
+14. Checkpoints must be detectable.
+15. Scoring must work.
+16. Pause and resume must work.
+17. Restart must work.
+18. The interface must reflect the actual game state.
+19. The game must remain functional after browser resizing.
+20. The game must not rely on fake buttons or non-functional controls.
+
+If an advanced feature cannot be implemented immediately, provide a functional simplified implementation rather than presenting a broken or fake feature as complete.
+
+---
+
+# 23. FINAL EXECUTION INSTRUCTIONS
+
+Start by inspecting the existing project and its dependencies.
+
+Then create the complete application.
+
+Build the actual game rather than merely giving a plan or tutorial.
+
+Create the required source files and install the necessary dependencies.
+
+Use an organized project structure.
+
+Test the application in its available preview environment.
+
+After implementation, verify:
+
+- Application compiles.
+- No major runtime errors.
+- The 3D scene initializes.
+- The character renders.
+- Keyboard inputs work.
+- All four arrow keys control movement.
+- Camera switching works.
+- Parachute deployment works.
+- Wingsuit and parachute flight feel different.
+- Collision detection works.
+- Checkpoints work.
+- Landing detection works.
+- Menus work.
+- Pause and restart work.
+- The application handles browser resizing.
+
+Correct any errors discovered during testing.
+
+Do not claim that a feature works unless it has actually been implemented.
+
+If the full feature set exceeds the practical scope of one generation, prioritize a fully functioning first playable version while preserving the architecture for future expansion.
+
+Do not sacrifice the quality of the core flying mechanics to generate a long list of incomplete features.
+
+# FINAL VISION
+
+BEYOND THE CLOUDS should be a beautiful, immersive, free-flight adventure.
+
+The player should enter the world, launch into the air, dive between towering mountain formations, steer through breathtaking landscapes, switch between first-person and third-person views, deploy a parachute and land successfully.
+
+The environment should make players appreciate the beauty of the world.
+
+The flight mechanics should make players want to keep flying.
+
+The challenges should give players reasons to return.
+
+Build something that feels like a real video game.
+
+**BEYOND THE CLOUDS — FIND YOUR FREEDOM ABOVE THE WORLD.**

@@ -1,0 +1,6 @@
+{
+  "name": "Beyond the Clouds",
+  "description": "Cinematic 3D open-world wingsuit skydiving and parachute adventure set in The Alps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
